@@ -1,0 +1,80 @@
+# ── Python ────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-wheel-metadata/
+
+# ── Virtual environments ───────────────────────
+venv/
+env/
+.venv/
+.env/
+ENV/
+
+# ── Jupyter ────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── Data files (large / sensitive) ────────────
+*.csv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.db
+*.sqlite
+
+# ── Keep JSON plot data ────────────────────────
+# (comment the line below if you want to exclude JSON too)
+# output/plots/*.json
+
+# ── Images / outputs ───────────────────────────
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.pdf
+output/
+
+# ── OS clutter ─────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ── Editor / IDE ───────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.code-workspace
+
+# ── Logs ───────────────────────────────────────
+*.log
+logs/
+
+# ── Environment variables ──────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Node (if any tooling is added later) ───────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

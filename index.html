@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Patient Analytics</title>
+  <meta name="description" content="Data visualization dashboard for hospital patient admission trends, health conditions, and outcomes across 10,000 patient records." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <span class="header-tag">Patient Analytics</span>
+        <h1 class="header-title">Hospital Data Overview</h1>
+        <p class="header-sub">10,000 patient records · Admission trends · Clinical outcomes</p>
+      </div>
+      <div class="header-right">
+        <div class="stat-pill">
+          <span class="pill-label">Peak Month</span>
+          <span class="pill-value">October</span>
+        </div>
+        <div class="stat-pill">
+          <span class="pill-label">Avg Stay</span>
+          <span class="pill-value">15.6 days</span>
+        </div>
+        <div class="stat-pill">
+          <span class="pill-label">Top Condition</span>
+          <span class="pill-value">Asthma</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- KPI Cards -->
+  <section class="kpi-section">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <p class="kpi-label">Total Patients</p>
+        <p class="kpi-number">10,000</p>
+        <p class="kpi-note">Synthetic records analyzed</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">Avg. Length of Stay</p>
+        <p class="kpi-number">15.6 <span>days</span></p>
+        <p class="kpi-note">Median: 16 days</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">Abnormal Test Rate</p>
+        <p class="kpi-number">34.6<span>%</span></p>
+        <p class="kpi-note">3,456 patients flagged</p>
+      </div>
+      <div class="kpi-card">
+        <p class="kpi-label">Gender Split</p>
+        <p class="kpi-number">50.8<span>% F</span></p>
+        <p class="kpi-note">5,075 Female · 4,925 Male</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nav tabs -->
+  <nav class="tab-nav" id="tabNav">
+    <button class="tab-btn active" data-tab="admissions">Admissions</button>
+    <button class="tab-btn" data-tab="conditions">Conditions</button>
+    <button class="tab-btn" data-tab="outcomes">Outcomes</button>
+    <button class="tab-btn" data-tab="demographics">Demographics</button>
+  </nav>
+
+  <!-- Tab: Admissions -->
+  <section class="tab-panel active" id="tab-admissions">
+    <div class="charts-grid two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Monthly Admission Volume</h2>
+            <p class="chart-desc">Seasonal demand patterns across the year</p>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chartMonthly"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Admission Type Breakdown</h2>
+            <p class="chart-desc">Emergency, Elective & Urgent by month</p>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chartAdmissionType"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab: Conditions -->
+  <section class="tab-panel" id="tab-conditions">
+    <div class="charts-grid two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Gender by Top Conditions</h2>
+            <p class="chart-desc">Male vs Female across the 5 most prevalent conditions</p>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chartGenderCondition"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Abnormal Test Rate by Condition</h2>
+            <p class="chart-desc">Conditions ranked by diagnostic severity (%)</p>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chartAbnormalRate"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="charts-grid one-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Length of Stay by Condition</h2>
+            <p class="chart-desc">Mean, quartiles and range across top 6 conditions</p>
+          </div>
+        </div>
+        <div class="chart-wrap chart-wrap--tall">
+          <canvas id="chartLOS"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab: Outcomes -->
+  <section class="tab-panel" id="tab-outcomes">
+    <div class="charts-grid two-col">
+      <div class="chart-card chart-card--center">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Test Results Distribution</h2>
+            <p class="chart-desc">Overall diagnostic outcome across all patients</p>
+          </div>
+        </div>
+        <div class="chart-wrap chart-wrap--donut">
+          <canvas id="chartTestDist"></canvas>
+        </div>
+        <div class="donut-legend">
+          <span class="legend-dot" style="background:#C0835A"></span> Abnormal: 3,456 (34.6%)
+          <span class="legend-dot" style="background:#A0A79C; margin-left:1rem"></span> Inconclusive: 3,277 (32.8%)
+          <span class="legend-dot" style="background:#6E9B7B; margin-left:1rem"></span> Normal: 3,267 (32.7%)
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Test Results by Admission Type</h2>
+            <p class="chart-desc">Outcome composition per admission category (%)</p>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chartTestByAdmission"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab: Demographics -->
+  <section class="tab-panel" id="tab-demographics">
+    <div class="charts-grid one-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">Avg. Length of Stay by Age Group & Gender</h2>
+            <p class="chart-desc">How care duration varies across life stages</p>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chartAgeGenderLOS"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Insight tiles -->
+    <div class="insight-grid">
+      <div class="insight-card">
+        <h3>Emergency Volume</h3>
+        <p>October sees the highest emergency surge with <strong>312</strong> emergency admissions — 13% above the monthly average.</p>
+      </div>
+      <div class="insight-card">
+        <h3>High-Risk Condition</h3>
+        <p>Asthma leads with <strong>36.5%</strong> abnormal test rate, followed closely by Hypertension at 35.7%.</p>
+      </div>
+      <div class="insight-card">
+        <h3>LOS Consistency</h3>
+        <p>All conditions share a nearly identical mean stay of <strong>~15–16 days</strong>, suggesting uniform care protocols.</p>
+      </div>
+      <div class="insight-card">
+        <h3>Gender Parity</h3>
+        <p>The patient population is nearly split: <strong>50.75% Female</strong> and 49.25% Male with minimal condition-specific skew.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>Hospital Patient Data Analysis · 10,000 synthetic records · Kaggle Healthcare Dataset</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
